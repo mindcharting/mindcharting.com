@@ -33,7 +33,6 @@ main{min-width:0}
 .say dd{font-size:21px;font-weight:600;line-height:1.5}
 .read{margin:16px 0;padding:18px 20px;background:var(--sheet);font-size:21px;line-height:1.75}
 .read p+p{margin-top:10px}
-.draft{font-size:15px;margin-top:6px}
 .cue{display:flex;gap:16px;align-items:center;margin-top:20px;padding:14px 16px;border:2px solid var(--ink)}
 .cue div{flex:1;min-width:0}.cue b{display:block;font-size:20px;line-height:1.35}
 .cue small{display:block;font-size:16px;line-height:1.5}
@@ -83,7 +82,7 @@ label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accen
 </header>
 <main>
  <details class="prep"><summary>കഥാപാത്രങ്ങളും സാധനങ്ങളും</summary>
-  <p>ആകെ നാല് അഭിനേതാക്കൾ:</p><ol><li>ആദ്യം അകത്തു കയറുന്ന ആൾ</li><li>ബാല</li><li>ഗുണ, ബാലയുടെ ഉറ്റ സുഹൃത്ത്</li><li>വിദേശ സഞ്ചാരി: തൊപ്പി, ക്യാമറ</li></ol><p>സാധനങ്ങൾ: ഒരു വാതിൽ, "ശൗചാലയം" എന്ന ബോർഡ്, സ്പീക്കർ.</p><p>സംഗീതം കൈകാര്യം ചെയ്യുന്നയാൾക്ക് ആമുഖവും വായിക്കാം.</p>
+  <ol><li>ബാലസിങ്കം (ബാല)</li><li>ഗുണശേഖര (ഗുണ)</li><li>തുടക്കത്തിൽ അകത്തുള്ള ആൾ</li><li>വിദേശ സഞ്ചാരി: തൊപ്പി, ക്യാമറ</li><li>ക്യൂവിൽ നിൽക്കാൻ കഴിയുന്നത്ര പേർ</li></ol><p>അകത്തുള്ള ആൾക്ക് പിന്നീട് ക്യൂവിലും നിൽക്കാം.</p><p>സാധനങ്ങൾ: ഒരു വാതിൽ, "ശൗചാലയം" എന്ന ബോർഡ്, സ്പീക്കർ.</p>
  </details>
  <div id="scenes"></div>
 </main>
@@ -105,31 +104,33 @@ label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accen
 </div>
 <script>
 // lap = seconds in one round of a looping tune. Each looping file holds three rounds; round two repeats.
-const FILES={keli:{n:'കേളികൊട്ട്'},tututu:{n:'ടു-ടു-ടു',lap:64*60/112/2},walk:{n:'ആടിയാടി നടത്തം',lap:32*60/92/2},tense:{n:'സഹികെട്ട താളം',lap:64*60/142/2},violin:{n:'ദുഃഖ വയലിൻ'},flush:{n:'ഫ്ലഷ് ശബ്ദം'}};
-const S=[
-{t:'ആമുഖം',f:'keli',when:"പരിപാടി തുടങ്ങുമ്പോൾ",then:"കൊട്ട് തനിയെ തീരും. പിന്നെ ആമുഖം വായിക്കാം.",
- fig:[],a:["വേദിയിൽ അടഞ്ഞ വാതിൽ മാത്രം.", "കൊട്ട് കഴിഞ്ഞാൽ ആമുഖം വായിക്കുക."],
- read:['നമസ്കാരം. ഇത് ശ്രീലങ്കയിലെ ഒരു സ്റ്റാർ ഹോട്ടൽ. ഇവിടെ എത്തിയിരിക്കുകയാണ് രണ്ട് ഉറ്റ സുഹൃത്തുക്കൾ: ബാലസിംഗും ഗുണശേഖറും. രണ്ടുപേരും തികഞ്ഞ മാന്യന്മാർ.','മര്യാദ നല്ലതാണ്. പക്ഷേ, മര്യാദ അല്പം കൂടിപ്പോയാലോ? ചിലപ്പോൾ വളരെ രസകരമായ സംഭവങ്ങൾ ഉണ്ടാകും. അതിലൊന്നാണ് ഇനി നിങ്ങൾ കാണാൻ പോകുന്നത്.']},
-{t:'കാത്തുനിൽപ്പ്',f:'tututu',when:"ആമുഖം വായിച്ചുകഴിഞ്ഞാൽ",then:"ആദ്യത്തെ ആൾ അകത്തു കയറുന്നു. പിന്നെ ബാലയും ഗുണയും വരുന്നു.",
- fig:[['b',250],['g',550]],a:["ആദ്യത്തെ ആൾ വന്ന് അകത്തു കയറി വാതിൽ അടയ്ക്കുന്നു.", "അതിനുശേഷം ബാലയും ഗുണയും താളത്തിൽ നടന്നുവരുന്നു.", "വാതിലിന്റെ രണ്ടുവശത്തുമായി കാത്തുനിൽക്കുന്നു."]},
-{t:'ഒരാൾ പുറത്തേക്ക്',f:'walk',when:"ഇരുവരും അനങ്ങാതെ നിന്നാൽ",then:"അയാൾ പുറത്തുവന്ന് നടന്നുപോകുന്നു.",
- fig:[['b',250],['m',400],['g',550]],open:1,a:["ആദ്യത്തെ ആൾ പുറത്തുവരുന്നു.", "തല മുന്നോട്ടും പിന്നോട്ടും ആട്ടി, പതുക്കെ നടന്നുപോകുന്നു."]},
-{t:'നീ പോകൂ, നീ പോകൂ',f:'tututu',when:"അയാൾ വേദി വിട്ടാൽ",then:"\"നീ പോകൂ\" എന്ന സംഭാഷണം.",
- fig:[['b',270,'r'],['g',530,'l']],open:1,a:["ഇരുവരും കൈനീട്ടി പരസ്പരം വഴികാട്ടുന്നു. ആരും അനങ്ങുന്നില്ല.", "നാലഞ്ച് തവണ ആവർത്തിക്കുക."],
- say:[['g','ബാലാ, നീ പോകൂ.'],['b','ഗുണാ, നീ പോകൂ.'],['g','ബാലാ… നീ പോകൂ!'],['b','ഗുണാ… നീ പോകൂ!']]},
-{t:'വിനോദസഞ്ചാരി വരുന്നു',f:'tense',when:"സഞ്ചാരിക്ക് ദേഷ്യം വരുമ്പോൾ",then:"സഞ്ചാരിക്ക് ദേഷ്യം വരുന്നു.",
- fig:[['b',220,'r'],['t',400],['g',580,'l']],open:1,a:["സഞ്ചാരി നടുവിൽ വന്ന് ഇരുവരെയും മാറിമാറി നോക്കുന്നു.", "ദേഷ്യം വന്ന്, കാണികളെ നോക്കി കാലമർത്തി ചവിട്ടുന്നു.", "ഒടുവിൽ നേരെ അകത്തു കയറി വാതിൽ അടയ്ക്കുന്നു."],
- say:[['g','ബാലാ, നീ പോകൂ.'],['b','ഗുണാ, നീ പോകൂ.'],['t','വാട്ട് ഈസ് ദിസ്?!']]},
-{t:'എല്ലാം പോയി',f:'violin',when:"ഇരുവരും നിലത്തിരിക്കുമ്പോൾ",then:"വയലിൻ തനിയെ തീരും. അതോടെ സ്കിറ്റ് കഴിഞ്ഞു.",
- fig:[['b',270,'sit'],['g',530,'sit']],a:["ഇരുവരും അടഞ്ഞ വാതിലിലേക്ക് നോക്കുന്നു. അവസരം പോയി.", "ഇരുവരും തളർന്ന്, കാലുകൾ നീട്ടി നിലത്തിരിക്കുന്നു.", "വയലിൻ തീരുന്നതുവരെ അനങ്ങരുത്."],
- say:[['x','എല്ലാം പോയി…']]}
+const FILES={keli:{n:'കേളികൊട്ട്'},tututu:{n:'ടു-ടു-ടു',lap:64*60/112/2},walk:{n:'ആടിയാടി നടത്തം',lap:32*60/92/2},tense:{n:'സഹികെട്ട താളം',lap:64*60/142/2},melam:{n:'ചെണ്ടമേളം',lap:96*60/118/2},violin:{n:'ദുഃഖ വയലിൻ'},flush:{n:'ഫ്ലഷ് ശബ്ദം'}};
+const S=[ // flush: plays the flush first; the number is how many seconds later the tune starts
+{t:'ആമുഖം',f:'keli',when:'പരിപാടി തുടങ്ങുമ്പോൾ',then:'കൊട്ട് തനിയെ തീരും. പിന്നെ ആമുഖം വായിക്കാം.',
+ fig:[],a:['വേദിയിൽ അടഞ്ഞ വാതിൽ മാത്രം.','കൊട്ട് കഴിഞ്ഞാൽ ആമുഖം വായിക്കുക.'],
+ read:['ഒരു ശ്രീലങ്കൻ സ്കിറ്റ്.','ശ്രീലങ്കയിലെ സ്റ്റാർ ഹോട്ടലിലെ വാഷ്റൂം ആണ് പശ്ചാത്തലം. ബാലസിങ്കവും ഗുണശേഖരയും വളരെ അടുത്ത കൂട്ടുകാർ.','മര്യാദക്കാരനും മര്യാദക്കാരനും വഴി മൂന്ന് എന്നത് ലോകതത്വം. എന്നാൽ ഇതിനു വിപരീതമായി അപൂർവ്വവും രസകരവുമായ സന്ദർഭങ്ങൾ ഉണ്ടാവാറുണ്ട്.','അതിലൊന്ന്.']},
+{t:'കാത്തുനിൽപ്പ്',f:'tututu',when:'ആമുഖം വായിച്ചുകഴിഞ്ഞാൽ',then:'ബാലയും ഗുണയും വന്ന് വാതിലിനടുത്ത് കാത്തുനിൽക്കുന്നു.',
+ fig:[['b',250],['g',550]],a:['വാഷ്റൂമിനകത്ത് നേരത്തേതന്നെ ഒരാളുണ്ട്. വാതിൽ അടഞ്ഞിരിക്കുന്നു.','ബാലയും ഗുണയും വന്ന് വാതിലിന്റെ രണ്ടുവശത്തുമായി ക്ഷമയോടെ കാത്തുനിൽക്കുന്നു.']},
+{t:'ഒരാൾ പുറത്തേക്ക്',f:'walk',flush:2.6,when:'ഇരുവരും അനങ്ങാതെ നിന്നാൽ',then:'അകത്തുള്ള ആൾ നടന്നുപോകുന്നു. സഞ്ചാരി വരുന്നു.',
+ fig:[['b',250],['m',400],['g',550],['t',700,'n']],open:1,a:['അകത്തുള്ള ആൾ പുറത്തുവന്ന്, തല മുന്നോട്ടും പിന്നോട്ടും ആട്ടി നടന്നുപോകുന്നു.','അതേസമയം തൊപ്പിയും ക്യാമറയുമായി ഒരു വിദേശ സഞ്ചാരി വരുന്നു.']},
+{t:'ബാല പോ, ഗുണ പോ',f:'tututu',when:'അയാൾ വേദി വിട്ടാൽ',then:'"ബാല പോ, ഗുണ പോ" എന്ന സംഭാഷണം.',
+ fig:[['b',220,'r'],['t',400,'n'],['g',580,'l']],open:1,a:['ഇരുവരും കൈനീട്ടി പരസ്പരം വഴികാട്ടുന്നു. ആരും അകത്തു കയറുന്നില്ല.','സഞ്ചാരി നടുവിൽ നിന്ന് ഇരുവരെയും മാറിമാറി നോക്കുന്നു.','സംഭാഷണം പലതവണ ആവർത്തിക്കുക.'],
+ say:[['g','ബാല പോ…'],['b','ഗുണ പോ…']]},
+{t:'സഞ്ചാരിയുടെ ക്ഷമ നശിക്കുന്നു',f:'tense',when:'സഞ്ചാരിക്ക് ദേഷ്യം വരുമ്പോൾ',then:'സഞ്ചാരി അകത്തു കയറി, തിരിച്ചു പുറത്തുവരുന്നതുവരെ തുടരുക.',
+ fig:[['b',220,'r'],['t',400],['g',580,'l']],open:1,a:['സഞ്ചാരി കാണികളെ നോക്കി, കാലമർത്തി ചവിട്ടി ഒച്ചവയ്ക്കുന്നു.','ക്ഷമ നശിച്ച് അകത്തു കയറി വാതിൽ അടയ്ക്കുന്നു.','പുറത്ത് ബാലയും ഗുണയും തർക്കം തുടരുന്നു.'],
+ say:[['t','ഓ, ഷിറ്റ്! വാട്ട് ഈസ് ദിസ്?!'],['g','ബാല പോ…'],['b','ഗുണ പോ…']]},
+{t:'ക്യൂ',f:'melam',flush:1.6,when:'സഞ്ചാരി പുറത്തുവരുമ്പോൾ',then:'പെട്ടെന്ന് ക്യൂ വരുന്നു. ബാലയും ഗുണയും വീഴുന്നതുവരെ തുടരുക.',
+ fig:[['t',90,'n'],['b',220],['g',580],['q',400],['q',650],['q',700],['q',750]],open:1,a:['സഞ്ചാരി പുറത്തുവന്ന് നടന്നുപോകുന്നു.','ഉടനെ മറ്റുള്ളവർ ഓടിവന്ന് വാതിലിനു മുന്നിൽ നീണ്ട ക്യൂ ഉണ്ടാക്കി, ഓരോരുത്തരായി അകത്തു കയറുന്നു.','ബാലയ്ക്കും ഗുണയ്ക്കും ഇനി അകത്തു കയറാൻ വഴിയില്ല.']},
+{t:'എല്ലാം കൈ വിട്ടു പോയി',f:'violin',when:'ബാലയും ഗുണയും നിലത്തു വീഴുമ്പോൾ',then:'വയലിൻ തനിയെ തീരും. അതോടെ കർട്ടൻ.',
+ fig:[['b',220,'sit'],['g',580,'sit'],['q',400],['q',690],['q',745]],open:1,a:['ക്യൂ അവിടെത്തന്നെയുണ്ട്.','ബാലയും ഗുണയും തളർന്ന്, കാലുകൾ നീട്ടി നിലത്തു വീഴുന്നു.','വയലിൻ തീരുമ്പോൾ കർട്ടൻ.'],
+ say:[['x','പോയി… എല്ലാം കൈ വിട്ടു പോയി…']]}
 ];
-const WHO={b:'ബാല',g:'ഗുണ',t:'സഞ്ചാരി',m:'ആദ്യത്തെ ആൾ',x:'ഇരുവരും'};
-const I='#1b2a6b',R='#c4202b',P='#fdf3c4';
+const WHO={b:'ബാല',g:'ഗുണ',t:'സഞ്ചാരി',m:'അകത്തുള്ള ആൾ',q:'',x:'ഇരുവരും'};
+const I='#1b2a6b',R='#c4202b',P='#fdf3c4',Q='#b9bcc0';
 function fig([k,x,pose],open){
- const c={b:I,g:R,m:P,t:P}[k],l=k=='g'?R:open&&x==400?P:I,sit=pose=='sit',y=sit?62:0,w=n=>`stroke="${l}" stroke-width="${n}" stroke-linecap="round" fill="none"`;
+ const c={b:I,g:R,m:P,t:P,q:Q}[k],l=k=='g'?R:open&&x==400?P:I,sit=pose=='sit',y=sit?62:0,w=n=>`stroke="${l}" stroke-width="${n}" stroke-linecap="round" fill="none"`;
  let s=`<g transform="translate(${x} ${y})">`;
- s+=sit?`<path d="M-10 196L-52 214M10 196L52 214" ${w(13)}/>`:k=='t'?`<path d="M-8 200L7 238L-4 272M8 200L-7 238L4 272" ${w(9)}/>`:`<path d="M-10 200V272M10 200V272" ${w(10)}/>`;
+ s+=sit?`<path d="M-10 196L-52 214M10 196L52 214" ${w(13)}/>`:k=='t'&&!pose?`<path d="M-8 200L7 238L-4 272M8 200L-7 238L4 272" ${w(9)}/>`:`<path d="M-10 200V272M10 200V272" ${w(10)}/>`;
  if(pose=='r')s+=`<path d="M18 146L64 158" ${w(9)}/>`; if(pose=='l')s+=`<path d="M-18 146L-64 158" ${w(9)}/>`;
  s+=`<path d="M-24 206V148Q-24 126 0 126Q24 126 24 148V206Z" fill="${c}" stroke="${l}" stroke-width="4"/><circle cy="${sit?106:100}" r="22" fill="${c}" stroke="${l}" stroke-width="4"/>`;
  if(k=='t')s+=`<path d="M-34 90H34M-19 88Q-17 66 0 66Q17 66 19 88Z" fill="${R}" stroke="${R}" stroke-width="6" stroke-linejoin="round"/><path d="M-14 128L0 158L14 128" ${w(3)}/><rect x="-14" y="156" width="28" height="19" rx="3" fill="${I}"/><circle cy="165" r="5" fill="${P}"/>`;
@@ -138,7 +139,7 @@ function fig([k,x,pose],open){
 const stage=s=>`<svg viewBox="0 0 800 322" role="img" aria-label="വേദിയിലെ സ്ഥാനങ്ങൾ: ${s.t}"><path d="M0 274H800" stroke="${I}" stroke-width="3"/><rect x="336" y="52" width="128" height="222" fill="${s.open?I:P}" stroke="${I}" stroke-width="5"/>${s.open?`<path d="M336 52L298 66V288L336 274Z" fill="${P}" stroke="${I}" stroke-width="4"/>`:`<circle cx="446" cy="168" r="6" fill="${I}"/>`}<rect x="322" y="10" width="156" height="32" fill="${R}"/><text x="400" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="${P}">ശൗചാലയം</text>${s.fig.map(f=>fig(f,s.open)).join('')}</svg>`;
 const ICON='<svg class="p" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3L23 13L7 23Z"/></svg><svg class="s" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="5" width="16" height="16"/></svg>';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
-$('#scenes').innerHTML=S.map((s,i)=>`<section class="scene" id="s${i}"><h2>${i?`രംഗം ${i}: `:''}${s.t}</h2>${stage(s)}<ol class="act">${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>${s.read?`<div class="read">${s.read.map(x=>`<p>${x}</p>`).join('')}</div><p class="draft">ആമുഖം കരടാണ്. അവസാന വരികൾ മാറിയേക്കാം.</p>`:''}${s.say?`<dl class="say">${s.say.map(([w,l])=>`<dt class="${w}">${WHO[w]}</dt><dd>${l}</dd>`).join('')}</dl>`:''}<div class="cue" data-cue="${i}"><button class="play" data-play="${i}" aria-label="${FILES[s.f].n}: കേൾപ്പിക്കുക / നിർത്തുക">${ICON}</button><div><b>${FILES[s.f].n}</b><small>${s.when}</small></div></div></section>`).join('');
+$('#scenes').innerHTML=S.map((s,i)=>`<section class="scene" id="s${i}"><h2>${i?`രംഗം ${i}: `:''}${s.t}</h2>${stage(s)}<ol class="act">${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>${s.read?`<div class="read">${s.read.map(x=>`<p>${x}</p>`).join('')}</div>`:''}${s.say?`<dl class="say">${s.say.map(([w,l])=>`<dt class="${w}">${WHO[w]}</dt><dd>${l}</dd>`).join('')}</dl>`:''}<div class="cue" data-cue="${i}"><button class="play" data-play="${i}" aria-label="${FILES[s.f].n}: കേൾപ്പിക്കുക / നിർത്തുക">${ICON}</button><div><b>${FILES[s.f].n}</b><small>${s.when}</small></div></div></section>`).join('');
 $('#dl ul').innerHTML=Object.entries(FILES).map(([k,f])=>`<li><a href="audio/${k}.m4a" download="${k}.m4a">${f.n}</a></li>`).join('');
 
 let ctx,master,cur=null,live=[],duck=false,pos=-1,token=0;const raw={},buf={};
@@ -154,9 +155,9 @@ function start(b,k,at){const src=ctx.createBufferSource(),g=ctx.createGain(),lap
 function stop(sec=.8){token++;if(ctx)fadeAll(sec);cur=null;paint()}
 async function play(i){
  setup();const my=++token,k=S[i].f;fadeAll(.5);cur=pos=i;duck=i==3||i==4;vol();paint();
- try{const need=k=='walk'?['flush',k]:[k],b=await Promise.all(need.map(decode));if(my!=token)return;
-  const t=ctx.currentTime+.05;if(k=='walk')start(b[0],'flush',t);
-  const src=start(b[b.length-1],k,t+(k=='walk'?2.6:0));
+ try{const fl=S[i].flush,need=fl?['flush',k]:[k],b=await Promise.all(need.map(decode));if(my!=token)return;
+  const t=ctx.currentTime+.05;if(fl)start(b[0],'flush',t);
+  const src=start(b[b.length-1],k,t+(fl||0));
   if(!FILES[k].lap)src.onended=()=>{if(my==token){live=[];cur=null;paint()}};
  }catch(e){if(my==token){cur=null;paint();say('ഈ സംഗീതം കേൾപ്പിക്കാനായില്ല. വീണ്ടും അമർത്തുക.')}}
 }
