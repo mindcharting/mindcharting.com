@@ -41,12 +41,16 @@ main{min-width:0}
 .on>.play,.play.on{background:var(--red)}
 .on>.play .p{display:none}.on>.play .s{display:block}
 .play path,.play rect{fill:currentColor}
-@media(hover:hover){.play:hover,.btn:hover{background:var(--red);color:var(--sheet)}}
+@media(hover:hover){.play:hover{background:var(--red)}.btn:not(:disabled):hover{background:var(--sheet);color:var(--ink)}}
 aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--ink);color:var(--sheet);padding:20px}
 aside h2{font-size:22px}
 .btn{min-height:48px;padding:8px 16px;border:2px solid currentColor;background:none;font-weight:700;line-height:1.35}
-.btn[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn svg{width:26px;flex:none}.btn:disabled{opacity:.4;cursor:default}
+.btn.go{background:var(--red);border-color:var(--red);color:var(--sheet)}
+aside .btn{width:100%;margin-bottom:10px}aside .btn.go{min-height:60px;font-size:20px}
+.btn svg,.vol svg,.slide svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.btn .f,.vol .f,.slide .f{fill:currentColor}
+.vol button{border:0;background:none;color:inherit;font-weight:700}.vol [aria-pressed=true]{background:var(--sheet);color:var(--ink)}
+.slide{display:flex;align-items:center;gap:12px}.slide svg{width:28px;flex:none}
 label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accent-color:var(--paper);display:block}
 #status{font-size:15px;min-height:1.6em}
 #dl{font-size:16px}#dl ul{padding-left:1.1em}
@@ -82,6 +86,7 @@ label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accen
  #bar span{flex:1;min-width:0;line-height:1.35;font-size:16px}
  .say{grid-template-columns:1fr;gap:0}.say dd{margin-bottom:8px}
 }
+#bar .btn{white-space:nowrap}@media(max-width:360px){#barname{display:none}#bar .btn{flex:1;padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
  body{background:#fff;font-size:12pt}.wrap{display:block;padding:0}aside,#bar,#show,.play{display:none!important}
@@ -101,16 +106,20 @@ label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accen
  </details>
  <div id="scenes"></div>
 </main>
-<aside aria-label="സംഗീതം">
- <h2>സംഗീതം</h2>
+<aside aria-label="Music">
+ <h2>Music</h2>
  <p id="status" role="status">സംഗീതം തയ്യാറാകുന്നു…</p>
- <button class="btn" id="open" style="width:100%;margin-bottom:10px">ഷോ മോഡ് തുറക്കുക</button>
- <div class="row"><button class="btn" data-stop>നിർത്തുക</button><button class="btn" data-duck aria-pressed="false">പതുക്കെ</button></div>
- <label>ശബ്ദം<input type="range" id="vol" min="0" max="100" value="85"></label>
- <details id="dl"><summary>പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാൻ</summary><ul></ul></details>
+ <button class="btn go" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14"/><path class="f" d="M10 8L15 11L10 14Z"/><path d="M8 21.5H16"/></svg>Show mode</button>
+ <button class="btn" data-stop><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12"/></svg>Stop</button>
+ <div class="vol" role="group" aria-label="Volume">
+   <button data-vol="1"><svg viewBox="0 0 24 24"><path class="f" d="M3 9H7L12 5V19L7 15H3Z"/><path d="M15.5 9.5Q17.5 12 15.5 14.5"/></svg>Low</button>
+   <button data-vol="0"><svg viewBox="0 0 24 24"><path class="f" d="M3 9H7L12 5V19L7 15H3Z"/><path d="M15.5 9.5Q17.5 12 15.5 14.5M18 7Q22 12 18 17"/></svg>Normal</button>
+  </div>
+ <label class="slide"><svg viewBox="0 0 24 24" role="img" aria-label="Volume"><path class="f" d="M3 9H7L12 5V19L7 15H3Z"/><path d="M15.5 9.5Q17.5 12 15.5 14.5M18 7Q22 12 18 17"/></svg><input type="range" id="vol" min="0" max="100" value="85"></label>
+ <details id="dl"><summary>Download</summary><ul></ul></details>
 </aside>
 </div>
-<div id="bar"><span id="barname">സംഗീതം</span><button class="btn" data-stop>നിർത്തുക</button><button class="btn" id="open2">ഷോ മോഡ്</button></div>
+<div id="bar"><span id="barname">Music</span><button class="btn" data-stop><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12"/></svg>Stop</button><button class="btn go" id="open2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="14"/><path class="f" d="M10 8L15 11L10 14Z"/><path d="M8 21.5H16"/></svg>Show mode</button></div>
 <div id="show" role="dialog" aria-modal="true" aria-label="Show mode">
  <div class="top"><div id="steps" role="img"></div><button class="ico" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
  <div id="now"><div id="pic"></div><div aria-live="polite"><h2></h2><p></p></div></div>
@@ -188,8 +197,8 @@ async function play(i){
 }
 function paint(){
  $$('[data-cue]').forEach(e=>e.classList.toggle('on',+e.dataset.cue===cur));
- $('#barname').textContent=cur==null?'സംഗീതം':FILES[S[cur].f].n;
- $$('[data-duck]').forEach(b=>b.setAttribute('aria-pressed',duck));
+ $('#barname').textContent=cur==null?'Music':FILES[S[cur].f].n;
+ $$('[data-stop]').forEach(b=>b.disabled=cur==null);
  $$('[data-vol]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.vol=='1')===duck));
  const at=Math.max(0,pos),s=S[at],n=S[at+1],on=cur!=null;
  $('#steps').innerHTML=S.map((_,i)=>`<i class="${i<at?'done':i==at?'here':''}"></i>`).join('');$('#steps').setAttribute('aria-label',`${at+1} / ${S.length}`);
@@ -201,8 +210,7 @@ function paint(){
 document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');
  if(p){const i=+p.dataset.play;cur===i?stop():play(i)}
  else if(e.target.closest('[data-stop]'))stop();
- else if(e.target.closest('[data-vol]')){duck=e.target.closest('[data-vol]').dataset.vol=='1';vol();paint()}
- else if(e.target.closest('[data-duck]')){duck=!duck;vol();paint()}});
+ else if(e.target.closest('[data-vol]')){duck=e.target.closest('[data-vol]').dataset.vol=='1';vol();paint()}});
 function vol(){if(ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.12)}
 $('#vol').oninput=vol;
 let lock;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
