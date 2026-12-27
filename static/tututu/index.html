@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ടു-ടു-ടു: ഹാസ്യ സ്കിറ്റ്</title>
+<meta name="description" content="സ്ക്രിപ്റ്റും രംഗനിർദ്ദേശങ്ങളും സംഗീതവും ഒരേ പേജിൽ.">
+<link rel="icon" href="/favicon-32x32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7dc6f;--sheet:#fdf3c4;--ink:#1b2a6b;--red:#c4202b;--tint:#b9bcc0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 "Anek Malayalam","Malayalam MN","Noto Sans Malayalam",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px}
+header{grid-column:1/-1;padding:44px 0 28px;border-bottom:4px solid var(--ink);margin-bottom:32px}
+h1{font-size:clamp(64px,13vw,168px);line-height:1.05;font-weight:800;font-stretch:125%;color:var(--red);letter-spacing:-.02em}
+header p{font-size:22px;line-height:1.5;max-width:36em;margin-top:8px}
+h2{font-size:30px;line-height:1.3;font-weight:750;font-stretch:110%}
+h3{font-size:19px;font-weight:700;margin:22px 0 4px}
+main{min-width:0}
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;padding-bottom:36px}
+.prep ul{padding-left:1.1em}
+.prep dt{font-weight:700}.prep dd{margin-bottom:8px}
+.scene{border-top:2px solid var(--ink);padding:28px 0 40px;scroll-margin-top:12px}
+.scene svg{display:block;width:100%;height:auto;background:var(--sheet);margin:16px 0 18px}
+.act{padding-left:1.4em}.act li{margin-bottom:7px}
+.say{display:grid;grid-template-columns:7.2em 1fr;gap:4px 14px;margin:18px 0;padding:14px 18px;background:var(--sheet)}
+.say dt{font-weight:700}.say .g{color:var(--red)}
+.say dd{font-size:21px;font-weight:600;line-height:1.5}
+.read{margin:16px 0;padding:18px 20px;background:var(--sheet);font-size:21px;line-height:1.75}
+.read p+p{margin-top:10px}
+.draft{font-size:15px;margin-top:6px}
+.cue{display:flex;gap:16px;align-items:center;margin-top:20px;padding:14px 16px;border:2px solid var(--ink)}
+.cue div{flex:1;min-width:0}.cue b{display:block;font-size:20px;line-height:1.35}
+.cue small{display:block;font-size:16px;line-height:1.5}
+.play{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--ink);color:var(--sheet);display:grid;place-items:center}
+.play svg{all:unset;width:26px;height:26px;display:block}.play .s{display:none}
+.on>.play,.play.on{background:var(--red)}
+.on>.play .p{display:none}.on>.play .s{display:block}
+.play path,.play rect{fill:currentColor}
+@media(hover:hover){.play:hover,.btn:hover{background:var(--red);color:var(--sheet)}}
+aside{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--ink);color:var(--sheet);padding:20px}
+aside h2{font-size:22px}
+.list{list-style:none;padding:0;margin:12px 0}
+.list button{width:100%;min-height:46px;text-align:left;background:none;border:0;border-top:1px solid #5663a0;padding:8px 4px;display:flex;gap:12px;line-height:1.4}
+.list button span:first-child{width:1.2em;font-weight:700}
+.list .on button{background:var(--red);padding-left:10px}
+.btn{min-height:48px;padding:8px 16px;border:2px solid currentColor;background:none;font-weight:700;line-height:1.35}
+.btn[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .btn{flex:1}
+label{display:block;margin:12px 0}input[type=range]{width:100%;height:32px;accent-color:var(--paper);display:block}
+#status{font-size:15px;min-height:1.6em}
+#dl{font-size:16px}#dl ul{padding-left:1.1em}
+#show{position:fixed;inset:0;z-index:9;background:var(--ink);color:var(--sheet);display:none;grid-template:auto 1fr auto/minmax(0,1fr);padding:20px max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-bottom));gap:16px;overflow:auto}
+.showing{overflow:hidden}.showing #show{display:grid}
+#show .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#now{align-self:center}#now h2{font-size:clamp(34px,7vw,72px);line-height:1.2;color:var(--paper)}
+#now p{font-size:clamp(20px,3vw,28px);line-height:1.5;margin-top:10px;max-width:32em}
+#next{width:100%;min-height:128px;border:0;background:var(--red);color:var(--sheet);padding:16px 20px;text-align:left;line-height:1.35;font-size:20px}
+#next b{display:block;font-size:clamp(26px,5vw,40px)}
+#next:disabled{background:#39478a;cursor:default}
+#show .ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}#show .ctl .btn{padding:8px 4px}
+#bar{display:none}
+@media(max-width:900px){
+ .wrap{display:block;padding:0 18px 120px}header{padding-top:28px}.prep{grid-template-columns:1fr}
+ aside{position:static;max-height:none;margin:8px 0 36px}
+ #bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--sheet);padding:10px 16px max(10px,env(safe-area-inset-bottom));gap:12px;align-items:center}
+ #bar span{flex:1;min-width:0;line-height:1.35;font-size:16px}
+ .say{grid-template-columns:1fr;gap:0}.say dd{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ body{background:#fff;font-size:12pt}.wrap{display:block;padding:0}aside,#bar,#show,.play{display:none!important}
+ h1{font-size:60pt}.scene{break-inside:avoid}.scene svg{max-height:55mm}.cue{border-width:1px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>ടു-ടു-ടു</h1>
+ <p>മര്യാദ അല്പം കൂടിപ്പോയ രണ്ട് സുഹൃത്തുക്കളുടെ കഥ. സംഭാഷണം വളരെ കുറച്ചുള്ള ഒരു ഹാസ്യ സ്കിറ്റ്.</p>
+</header>
+<main>
+ <section class="prep">
+  <div><h3>കഥാപാത്രങ്ങൾ</h3>
+   <dl><dt>ബാലസിംഗ് (ബാല)</dt><dd>തികഞ്ഞ മാന്യൻ. വാതിലിന്റെ ഇടതുവശത്ത്.</dd>
+   <dt>ഗുണശേഖർ (ഗുണ)</dt><dd>ബാലയുടെ ഉറ്റ സുഹൃത്ത്, അതേപോലെ മാന്യൻ. വലതുവശത്ത്.</dd>
+   <dt>അകത്തുള്ള ആൾ</dt><dd>ശൗചാലയത്തിൽ നിന്ന് പുറത്തുവരുന്നയാൾ.</dd>
+   <dt>വിദേശ വിനോദസഞ്ചാരി</dt><dd>തൊപ്പിയും ക്യാമറയും. അത്യാവശ്യത്തിലാണ്.</dd>
+   <dt>ക്യൂവിലുള്ളവർ</dt><dd>അഞ്ച് മുതൽ പത്ത് വരെ പേർ.</dd>
+   <dt>അവതാരകൻ / അവതാരക</dt><dd>ആമുഖം വായിക്കുന്നയാൾ.</dd></dl></div>
+  <div><h3>വേദിയിൽ വേണ്ടത്</h3>
+   <ul><li>നടുവിൽ ഒരു വാതിൽ, അല്ലെങ്കിൽ കർട്ടൻ</li><li>"ശൗചാലയം" എന്നെഴുതിയ ബോർഡ്</li><li>തൊപ്പി, ക്യാമറ</li><li>സ്പീക്കറും ഈ പേജ് തുറന്ന ഫോണോ ലാപ്ടോപ്പോ</li></ul>
+   <h3>അഭിനയിക്കുന്നവർ ഓർക്കാൻ</h3>
+   <ul><li>ചലനങ്ങളെല്ലാം യന്ത്രപ്പാവകളെപ്പോലെ. താളത്തിനൊത്ത് നീങ്ങുക, പെട്ടെന്ന് നിൽക്കുക.</li><li>മുഖത്ത് ഗൗരവം. ചിരിക്കരുത്.</li><li>സംഭാഷണം കുറച്ചേയുള്ളൂ. ഓരോ വരിയും വ്യക്തമായി, സംഗീതത്തിന് മുകളിൽ കേൾക്കണം.</li></ul>
+   <p style="margin-top:10px">ഇടതും വലതും കാണികളുടെ ഭാഗത്തുനിന്ന് നോക്കുമ്പോഴുള്ളതാണ്.</p></div>
+ </section>
+ <div id="scenes"></div>
+</main>
+<aside aria-label="സംഗീതം">
+ <h2>സംഗീതം</h2>
+ <p id="status" role="status">സംഗീതം തയ്യാറാകുന്നു…</p>
+ <button class="btn" id="open" style="width:100%">ഷോ മോഡ് തുറക്കുക</button>
+ <ol class="list" id="list"></ol>
+ <div class="row"><button class="btn" data-stop>നിർത്തുക</button><button class="btn" data-duck aria-pressed="false">പതുക്കെ</button></div>
+ <label>ശബ്ദം<input type="range" id="vol" min="0" max="100" value="85"></label>
+ <details id="dl"><summary>പാട്ടുകൾ ഡൗൺലോഡ് ചെയ്യാൻ</summary><ul></ul></details>
+</aside>
+</div>
+<div id="bar"><span id="barname">സംഗീതം</span><button class="btn" data-stop>നിർത്തുക</button><button class="btn" id="open2">ഷോ മോഡ്</button></div>
+<div id="show" role="dialog" aria-modal="true" aria-label="ഷോ മോഡ്">
+ <div class="top"><span id="count"></span><button class="btn" id="close">അടയ്ക്കുക</button></div>
+ <div id="now" aria-live="polite"><h2></h2><p></p></div>
+ <div><button id="next"></button>
+ <div class="ctl"><button class="btn" id="back">പിന്നോട്ട്</button><button class="btn" data-duck aria-pressed="false">പതുക്കെ</button><button class="btn" data-stop>നിർത്തുക</button></div></div>
+</div>
+<script>
+// lap = seconds in one round of a looping tune. Each looping file holds three rounds; round two repeats.
+const FILES={keli:{n:'കേളികൊട്ട്'},tututu:{n:'ടു-ടു-ടു',lap:64*60/112/2},walk:{n:'ആടിയാടി നടത്തം',lap:32*60/92/2},tense:{n:'സഹികെട്ട താളം',lap:64*60/142/2},melam:{n:'ചെണ്ടമേളം',lap:96*60/118/2},violin:{n:'ദുഃഖ വയലിൻ'},flush:{n:'ഫ്ലഷ് ശബ്ദം'}};
+const LOOP='നിർത്തുന്നതുവരെ ആവർത്തിക്കും.', ONCE='തനിയെ അവസാനിക്കും.';
+const S=[
+{t:'ആമുഖം',f:'keli',when:'പരിപാടി തുടങ്ങുമ്പോൾ',then:'കൊട്ട് തനിയെ അവസാനിക്കും. അതിനുശേഷം ആമുഖം വായിക്കാം.',info:'ചെണ്ടയും ഇലത്താളവും കൊമ്പും. '+ONCE,
+ fig:[],a:['വേദി ശൂന്യം. നടുവിൽ ശൗചാലയത്തിന്റെ അടഞ്ഞ വാതിൽ മാത്രം.','കേളികൊട്ട് കഴിഞ്ഞാൽ അവതാരകൻ ആമുഖം വായിക്കുന്നു. വായിക്കുമ്പോൾ സംഗീതമില്ല.'],
+ read:['നമസ്കാരം. ഇത് ശ്രീലങ്കയിലെ ഒരു സ്റ്റാർ ഹോട്ടൽ. ഇവിടെ എത്തിയിരിക്കുകയാണ് രണ്ട് ഉറ്റ സുഹൃത്തുക്കൾ: ബാലസിംഗും ഗുണശേഖറും. രണ്ടുപേരും തികഞ്ഞ മാന്യന്മാർ.','മര്യാദ നല്ലതാണ്. പക്ഷേ, മര്യാദ അല്പം കൂടിപ്പോയാലോ? ചിലപ്പോൾ വളരെ രസകരമായ സംഭവങ്ങൾ ഉണ്ടാകും. അതിലൊന്നാണ് ഇനി നിങ്ങൾ കാണാൻ പോകുന്നത്.']},
+{t:'കാത്തുനിൽപ്പ്',f:'tututu',when:'ആമുഖം വായിച്ചുകഴിഞ്ഞാൽ ഉടൻ',then:'ബാലയും ഗുണയും താളത്തിനൊത്ത് വരും. അവർ വാതിലിനടുത്ത് നിൽക്കുന്നതുവരെ തുടരുക.',info:'എടയ്ക്കയും കുഴലും വീണയും. '+LOOP,
+ fig:[['b',250],['g',550]],a:['ബാലയും ഗുണയും ഒരുമിച്ച് നടന്നുവരുന്നു. ഓരോ ചുവടും താളത്തിൽ.','വാതിൽ അടഞ്ഞിരിക്കുന്നു. അകത്ത് ആളുണ്ട്. വേറെ തിരക്കൊന്നുമില്ല.','ക്യൂ നിൽക്കുന്നതിനു പകരം ഇരുവരും വാതിലിന്റെ രണ്ടുവശത്തുമായി നിൽക്കുന്നു: ബാല ഇടത്ത്, ഗുണ വലത്ത്.','പരസ്പരം നോക്കി തലകുനിക്കുന്നു. പിന്നെ നേരെ നോക്കി കാത്തുനിൽക്കുന്നു.']},
+{t:'ഒരാൾ പുറത്തേക്ക്',f:'walk',when:'ഇരുവരും അനങ്ങാതെ നിന്നുകഴിഞ്ഞാൽ',then:'ആദ്യം ഫ്ലഷ് ശബ്ദം, പിന്നെ നടത്തത്തിന്റെ താളം. അയാൾ വേദി വിടുന്നതുവരെ തുടരുക.',info:'ആദ്യം ഫ്ലഷ്, പിന്നെ പതിഞ്ഞ കുഴലും ചെണ്ടയും. '+LOOP,
+ fig:[['b',250],['m',400],['g',550]],open:1,a:['ഫ്ലഷിന്റെ ശബ്ദം. ബാലയും ഗുണയും ഒരേസമയം വാതിലിലേക്ക് തല തിരിക്കുന്നു.','വാതിൽ തുറന്ന് അകത്തുള്ള ആൾ പുറത്തുവരുന്നു.','ഓരോ ചുവടിലും തല മുന്നോട്ടും പിന്നോട്ടും ആട്ടി, യന്ത്രം പോലെ പതുക്കെ നടന്ന് വേദി വിടുന്നു.','ബാലയുടെയും ഗുണയുടെയും തല അയാളോടൊപ്പം പതുക്കെ തിരിയുന്നു.']},
+{t:'നീ പോകൂ, നീ പോകൂ',f:'tututu',when:'അയാൾ വേദി വിട്ടാൽ ഉടൻ',then:'സംഭാഷണം കേൾക്കാൻ സംഗീതം തനിയെ താഴ്ന്നിരിക്കും. കൂട്ടണമെങ്കിൽ "പതുക്കെ" വീണ്ടും അമർത്തുക.',info:'കുഴൽ ചോദിക്കും, എടയ്ക്ക മറുപടി പറയും. '+LOOP,
+ fig:[['b',270,'r'],['g',530,'l']],open:1,a:['വാതിൽ തുറന്നുകിടക്കുന്നു. ആരാണ് ആദ്യം പോകേണ്ടത്?','ഗുണ കൈനീട്ടി ബാലയ്ക്ക് വഴികാട്ടുന്നു. ബാല അതേപോലെ ഗുണയ്ക്ക് വഴികാട്ടുന്നു.','ഓരോ വരിയിലും ഒരു ചെറിയ കുനിയൽ, ഒരു കൈനീട്ടൽ. രണ്ടുപേരും നിന്നിടത്തുനിന്ന് അനങ്ങുന്നില്ല.','നാലഞ്ച് തവണ ആവർത്തിക്കുക. ഓരോ തവണയും വിനയം കൂടിക്കൂടി വരണം.'],
+ say:[['g','ബാലാ, നീ പോകൂ.'],['b','ഗുണാ, നീ പോകൂ.'],['g','ബാലാ… നീ പോകൂ!'],['b','ഗുണാ… നീ പോകൂ!']]},
+{t:'വിനോദസഞ്ചാരി വരുന്നു',f:'tense',when:'സഞ്ചാരിക്ക് ദേഷ്യം വന്നുതുടങ്ങുമ്പോൾ. വരുമ്പോഴല്ല.',then:'സഞ്ചാരി അകത്തു കയറുന്നതുവരെ തുടരുക.',info:'താളം മുറുകും, ചെണ്ട കൂടിക്കൂടി വരും. '+LOOP,
+ fig:[['b',220,'r'],['t',400],['g',580,'l']],open:1,a:['ടു-ടു-ടു തുടരുന്നു. ഒരു വിദേശ സഞ്ചാരി വന്ന് ഇരുവരുടെയും നടുവിൽ നിൽക്കുന്നു.','ഒന്നും മനസ്സിലാകാതെ, പന്തുകളി കാണുന്നതുപോലെ ബാലയെയും ഗുണയെയും മാറിമാറി നോക്കുന്നു.','സമയം പോകുന്നു. ദേഷ്യം വരുന്നു. ഇവിടെ സംഗീതം മാറും.','കാണികളുടെ നേരെ തിരിഞ്ഞ്, കാലുകൾ അമർത്തിപ്പിടിച്ച്, നിന്നുകൊണ്ട് ചവിട്ടുന്നു.','ബാലയും ഗുണയും ഇതൊന്നും അറിയുന്നതേയില്ല. "നീ പോകൂ" തുടരുന്നു.','ഒടുവിൽ സഞ്ചാരി വെട്ടിത്തിരിഞ്ഞ് നേരെ അകത്തേക്ക് കയറുന്നു.'],
+ say:[['g','ബാലാ, നീ പോകൂ.'],['b','ഗുണാ, നീ പോകൂ.'],['t','വാട്ട് ഈസ് ദിസ്?!']]},
+{t:'ക്യൂ',f:'melam',when:'സഞ്ചാരി അകത്തു കയറിയാൽ ഉടൻ',then:'ക്യൂവിലെ അവസാനത്തെ ആളും അകത്തു കയറുന്നതുവരെ തുടരുക.',info:'ഉത്സവം പോലെ ചെണ്ടമേളവും കൊമ്പും. '+LOOP,
+ fig:[['b',220,'r'],['g',580,'l'],['q',400],['q',650],['q',700],['q',750]],open:1,a:['ഒരാൾ വരുന്നു. പിന്നാലെ മറ്റൊരാൾ. നോക്കിനിൽക്കെ അഞ്ചുപത്തുപേരുടെ ക്യൂ.','ഉത്സവത്തിന് എഴുന്നള്ളുന്നതുപോലെ, മേളത്തിനൊത്ത് ഓരോരുത്തരായി അകത്തേക്ക്.','ബാലയും ഗുണയും ഓരോരുത്തർക്കും തലകുനിച്ച് വഴികൊടുക്കുന്നു. പതുക്കെ മുഖം മാറുന്നു: ഇനി രക്ഷയില്ല.','അവസാനത്തെ ആളും കയറുമ്പോൾ വാതിൽ അടയുന്നു.']},
+{t:'എല്ലാം പോയി',f:'violin',when:'വാതിൽ അടഞ്ഞ്, ഇരുവരും നിലത്തിരിക്കുമ്പോൾ',then:'വയലിൻ തനിയെ അവസാനിക്കും. ഒടുവിൽ പതിഞ്ഞ ഒരു "ടു-ടു… ടു". അതോടെ വെളിച്ചം അണയ്ക്കാം.',info:'ദുഃഖം നിറഞ്ഞ വയലിൻ. '+ONCE,
+ fig:[['b',270,'sit'],['g',530,'sit']],a:['ബാലയും ഗുണയും അടഞ്ഞ വാതിലിലേക്ക് നോക്കുന്നു. പിന്നെ പരസ്പരം നോക്കുന്നു.','ഒരേസമയം, പതുക്കെ, തളർന്ന് നിലത്തിരിക്കുന്നു. കാലുകൾ അകത്തി നീട്ടിവച്ച്.','വയലിൻ തുടങ്ങുമ്പോൾ ഇരുവരും ഒരുമിച്ച് അവസാനത്തെ വരി പറയുന്നു.','അനങ്ങാതെ ഇരിക്കുക. വയലിൻ തീരുമ്പോൾ വെളിച്ചം അണയുന്നു.'],
+ say:[['x','എല്ലാം പോയി…']]}
+];
+const WHO={b:'ബാല',g:'ഗുണ',t:'സഞ്ചാരി',m:'അകത്തുള്ള ആൾ',q:'',x:'ഇരുവരും'};
+const I='#1b2a6b',R='#c4202b',P='#fdf3c4',Q='#b9bcc0';
+function fig([k,x,pose],open){
+ const c={b:I,g:R,m:P,t:P,q:Q}[k],l=k=='g'?R:open&&x==400?P:I,sit=pose=='sit',y=sit?62:0,w=n=>`stroke="${l}" stroke-width="${n}" stroke-linecap="round" fill="none"`;
+ let s=`<g transform="translate(${x} ${y})">`;
+ s+=sit?`<path d="M-10 196L-52 214M10 196L52 214" ${w(13)}/>`:k=='t'?`<path d="M-8 200L7 238L-4 272M8 200L-7 238L4 272" ${w(9)}/>`:`<path d="M-10 200V272M10 200V272" ${w(10)}/>`;
+ if(pose=='r')s+=`<path d="M18 146L64 158" ${w(9)}/>`; if(pose=='l')s+=`<path d="M-18 146L-64 158" ${w(9)}/>`;
+ s+=`<path d="M-24 206V148Q-24 126 0 126Q24 126 24 148V206Z" fill="${c}" stroke="${l}" stroke-width="4"/><circle cy="${sit?106:100}" r="22" fill="${c}" stroke="${l}" stroke-width="4"/>`;
+ if(k=='t')s+=`<path d="M-34 90H34M-19 88Q-17 66 0 66Q17 66 19 88Z" fill="${R}" stroke="${R}" stroke-width="6" stroke-linejoin="round"/><path d="M-14 128L0 158L14 128" ${w(3)}/><rect x="-14" y="156" width="28" height="19" rx="3" fill="${I}"/><circle cy="165" r="5" fill="${P}"/>`;
+ return s+(WHO[k]?`<text y="${sit?244:304}" text-anchor="middle" font-size="19" font-weight="700" fill="${k=='g'?R:I}">${WHO[k]}</text>`:'')+'</g>';
+}
+const stage=s=>`<svg viewBox="0 0 800 322" role="img" aria-label="വേദിയിലെ സ്ഥാനങ്ങൾ: ${s.t}"><path d="M0 274H800" stroke="${I}" stroke-width="3"/><rect x="336" y="52" width="128" height="222" fill="${s.open?I:P}" stroke="${I}" stroke-width="5"/>${s.open?`<path d="M336 52L298 66V288L336 274Z" fill="${P}" stroke="${I}" stroke-width="4"/>`:`<circle cx="446" cy="168" r="6" fill="${I}"/>`}<rect x="322" y="10" width="156" height="32" fill="${R}"/><text x="400" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="${P}">ശൗചാലയം</text>${s.fig.map(f=>fig(f,s.open)).join('')}</svg>`;
+const ICON='<svg class="p" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 3L23 13L7 23Z"/></svg><svg class="s" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="5" width="16" height="16"/></svg>';
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+$('#scenes').innerHTML=S.map((s,i)=>`<section class="scene" id="s${i}"><h2>${i?`രംഗം ${i}: `:''}${s.t}</h2>${stage(s)}<ol class="act">${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>${s.read?`<div class="read">${s.read.map(x=>`<p>${x}</p>`).join('')}</div><p class="draft">ആമുഖം കരടാണ്. അവസാന വരികൾ മാറിയേക്കാം.</p>`:''}${s.say?`<dl class="say">${s.say.map(([w,l])=>`<dt class="${w}">${WHO[w]}</dt><dd>${l}</dd>`).join('')}</dl>`:''}<div class="cue" data-cue="${i}"><button class="play" data-play="${i}" aria-label="${FILES[s.f].n}: കേൾപ്പിക്കുക / നിർത്തുക">${ICON}</button><div><b>${FILES[s.f].n}</b><small>എപ്പോൾ: ${s.when}</small><small>${s.info}</small></div></div></section>`).join('');
+$('#list').innerHTML=S.map((s,i)=>`<li data-cue="${i}"><button data-play="${i}"><span>${i+1}</span><span>${s.t}: ${FILES[s.f].n}</span></button></li>`).join('');
+$('#dl ul').innerHTML=Object.entries(FILES).map(([k,f])=>`<li><a href="audio/${k}.m4a" download="${k}.m4a">${f.n}</a></li>`).join('');
+
+let ctx,master,cur=null,live=[],duck=false,pos=-1,token=0;const raw={},buf={};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // play even when an iPhone is on silent
+const get=k=>raw[k]||(raw[k]=fetch(`audio/${k}.m4a`).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{delete raw[k];throw e}));
+const level=()=>($('#vol').value/100)**1.5*(duck?.35:1);
+function setup(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();master=ctx.createGain();master.gain.value=level();master.connect(ctx.destination)}if(ctx.state!='running')ctx.resume();return ctx}
+const decode=k=>buf[k]||(buf[k]=get(k).then(a=>ctx.decodeAudioData(a.slice(0))).catch(e=>{delete buf[k];throw e}));
+const say=t=>$('#status').textContent=t;
+function load(){return Promise.all(Object.keys(FILES).map(get)).then(()=>say('സംഗീതം തയ്യാർ. ഇനി ഇന്റർനെറ്റ് വേണ്ട.')).catch(()=>say('സംഗീതം ലഭിച്ചില്ല. ഇന്റർനെറ്റ് നോക്കി പേജ് വീണ്ടും തുറക്കുക.'))}
+function fadeAll(sec){const t=ctx.currentTime;live.forEach(({src,g})=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+sec);try{src.stop(t+sec+.05)}catch(e){}});live=[]}
+function start(b,k,at){const src=ctx.createBufferSource(),g=ctx.createGain(),lap=FILES[k].lap;src.buffer=b;if(lap){src.loop=true;src.loopStart=lap;src.loopEnd=lap*2}src.connect(g).connect(master);src.start(at);live.push({src,g});return src}
+function stop(sec=.8){token++;if(ctx)fadeAll(sec);cur=null;paint()}
+async function play(i){
+ setup();const my=++token,k=S[i].f;fadeAll(.5);cur=pos=i;duck=i==3||i==4;vol();paint();
+ try{const need=k=='walk'?['flush',k]:[k],b=await Promise.all(need.map(decode));if(my!=token)return;
+  const t=ctx.currentTime+.05;if(k=='walk')start(b[0],'flush',t);
+  const src=start(b[b.length-1],k,t+(k=='walk'?2.6:0));
+  if(!FILES[k].lap)src.onended=()=>{if(my==token){live=[];cur=null;paint()}};
+ }catch(e){if(my==token){cur=null;paint();say('ഈ സംഗീതം കേൾപ്പിക്കാനായില്ല. വീണ്ടും അമർത്തുക.')}}
+}
+function paint(){
+ $$('[data-cue]').forEach(e=>e.classList.toggle('on',+e.dataset.cue===cur));
+ $('#barname').textContent=cur==null?'സംഗീതം':FILES[S[cur].f].n;
+ $$('[data-duck]').forEach(b=>b.setAttribute('aria-pressed',duck));
+ const s=S[pos],n=S[pos+1];
+ $('#count').textContent=`${Math.max(0,pos+1)} / ${S.length}`;
+ $('#now h2').textContent=s?s.t:'തയ്യാറാണോ?';
+ $('#now p').textContent=s?(cur==null?'സംഗീതം നിന്നു. ':'')+s.then:'താഴെയുള്ള ചുവന്ന ബട്ടൺ അമർത്തിയാൽ ആദ്യത്തെ സംഗീതം തുടങ്ങും.';
+ $('#next').disabled=!n;$('#next').innerHTML=n?`<b>അടുത്തത്: ${FILES[n.f].n}</b>${n.when}`:'<b>ഇതാണ് അവസാനത്തെ സംഗീതം</b>';
+ $('#back').disabled=pos<1;
+}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');
+ if(p){const i=+p.dataset.play;cur===i?stop():play(i)}
+ else if(e.target.closest('[data-stop]'))stop();
+ else if(e.target.closest('[data-duck]')){duck=!duck;vol();paint()}});
+function vol(){if(ctx)master.gain.setTargetAtTime(level(),ctx.currentTime,.12)}
+$('#vol').oninput=vol;
+let lock;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+let from;function show(on){document.body.classList.toggle('showing',on);$('.wrap').inert=$('#bar').inert=on;if(on){from=document.activeElement;if(cur==null)pos=-1;paint();wake();$('#next').focus()}else{if(lock)lock.release();lock=null;from&&from.focus()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('showing'))wake()});
+$('#open').onclick=$('#open2').onclick=()=>show(true);$('#close').onclick=()=>show(false);
+let last=0;const next=()=>{if(Date.now()-last<700||!S[pos+1])return;last=Date.now();play(pos+1)}; // ignore accidental double taps
+$('#next').onclick=next;$('#back').onclick=()=>pos>0&&play(pos-1);
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('showing'))return;if(e.key=='ArrowRight'||e.key=='PageDown'){e.preventDefault();next()}if(e.key=='Escape')show(false)});
+paint();load();
+</script>
+</body>
+</html>
